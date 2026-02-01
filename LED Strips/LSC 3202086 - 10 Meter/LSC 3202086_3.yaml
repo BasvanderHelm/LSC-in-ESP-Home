@@ -45,7 +45,7 @@ sensor:
     update_interval: 50ms
     filters:
       - lambda: |-
-          float gain = id(mic_sensitivity).state;  // waarde uit Home Assistant
+          float gain = id(mic_sensitivity).state;  // Value from Home assistant
           return x * gain;
       - lambda: |-
           float gain = id(mic_sensitivity).state;
@@ -57,7 +57,7 @@ sensor:
 
 number:
   - platform: template
-    name: "MIC gevoeligheid" #sensitivity of the mic
+    name: "MIC sensitivity" #sensitivity of the mic
     id: mic_sensitivity
     min_value: 0.1
     max_value: 5.0
@@ -67,7 +67,7 @@ number:
 
   - platform: template
     id: mic_noise_floor
-    name: "MIC drempel waarde"  #noise floor level
+    name: "MIC floor level"  #noise floor level
     min_value: 0.0
     max_value: 0.2
     step: 0.01
@@ -143,7 +143,7 @@ output:
           call.set_blue_if_supported(0.0);
           call.perform();
 
-# Lampen in Home Assistant
+# Light in Home Assistant
 light:
   - platform: color_temperature   # CCT light in Home Assistant
     id: cct_light
@@ -264,7 +264,7 @@ light:
 
          
     
-    # Hier worden de secties van de LED strip gemaak, de secties worden gekoppeld aan het ID RGB_LIGHT
+    # Sections of the LED strip
     segments:  
       # ALL RGB LEDS IN 1 LIGHT,RGB LEDS AT EVEN ADDRESSES
       - id: RGBIC_CCTIC_ledstrip
@@ -421,11 +421,11 @@ light:
 
 
 ## ALL CCT LEDS IN 1 LIGHT
-# Hier worden de secties van de LED strip gemaak, de secties worden gekoppeld aan het ID CCT_RAWRGB zit op de even adressen
+# the CCT LEDS in home assisnta 
     
   - platform: partition
     id: cct_raw
-    internal: True  # deze virtuele lamp is niet zichtbaar in Home Assistant
+    internal: True  # Do not show as a sepperate light in home assistant
     segments:
       # CCT LEDS AT ODD ADDRESSES
       - id: RGBIC_CCTIC_ledstrip
